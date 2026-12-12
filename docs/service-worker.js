@@ -3,7 +3,7 @@
  * ------------------------------------------
  * Strategy:
  *  - Precache the full app shell on install.
- *  - Navigation requests: serve the cached app shell immediately and
+ *  - Navigation requests: serve the cached page for this URL immediately and
  *    refresh it in the background (stale-while-revalidate).
  *  - Other same-origin GETs: cache-first, then network (and cache the result).
  *
@@ -11,7 +11,7 @@
  * fails if assets change without updating it, so clients never keep stale copies.
  */
 
-const CACHE_NAME = "arabic-franco-e052937771";
+const CACHE_NAME = "arabic-franco-17d22e5bd2";
 
 const PRECACHE_URLS = [
   "./",
@@ -65,20 +65,18 @@ self.addEventListener("fetch", (event) => {
   // background so the app paints immediately (short splash on Android).
   if (request.mode === "navigate") {
     event.respondWith(
-      caches.match("./index.html").then((cached) => {
+      caches.match(request).then((cached) => {
         const network = fetch(request)
           .then((response) => {
             if (response && response.status === 200) {
               const copy = response.clone();
               caches
                 .open(CACHE_NAME)
-                .then((cache) => cache.put("./index.html",
-  "./about.html",
-  "./privacy.html", copy));
+                .then((cache) => cache.put(request, copy));
             }
             return response;
           })
-          .catch(() => cached);
+          .catch(() => cached || caches.match("./index.html"));
         return cached || network;
       })
     );
