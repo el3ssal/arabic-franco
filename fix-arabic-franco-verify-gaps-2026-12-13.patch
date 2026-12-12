@@ -1,0 +1,69 @@
+diff --git a/README.md b/README.md
+index 136d4cf..1920098 100644
+--- a/README.md
++++ b/README.md
+@@ -2,6 +2,8 @@
+ 
+ # العربي ↔ الفرانكو (Arabic ↔ Franco)
+ 
++[English ↓](#arabic--franco-english) | العربية
++
+ [![CI](https://github.com/el3ssal/arabic-franco/actions/workflows/ci.yml/badge.svg)](https://github.com/el3ssal/arabic-franco/actions/workflows/ci.yml)
+ [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#الترخيص--license)
+ 
+@@ -37,6 +39,7 @@ python3 -m http.server 8000 --directory docs
+ | `docs/manifest.webmanifest` + الأيقونات | إعدادات PWA |
+ | `docs/service-worker.js` | كاش التشغيل من غير إنترنت |
+ | `docs/og-image.png` | صورة مشاركة 1280×640 |
++| `docs/robots.txt` / `docs/sitemap.xml` | فهرسة محركات البحث |
+ | `scripts/check_site.py` | فحص روابط/meta/أمان بيشتغل في CI |
+ 
+ ## 🚀 النشر
+@@ -71,6 +74,19 @@ python3 -m http.server 8000 --directory docs
+ # then open http://localhost:8000
+ ```
+ 
++## 📁 Files
++
++| File | Description |
++|---|---|
++| `docs/index.html` | The converter (inline HTML/CSS/JS, zero dependencies) |
++| `docs/about.html` / `docs/privacy.html` | About and privacy (Arabic + English) |
++| `docs/franko.html` | Redirect for the old link to the home page |
++| `docs/manifest.webmanifest` + icons | PWA settings |
++| `docs/service-worker.js` | Offline cache |
++| `docs/og-image.png` | 1280×640 share image |
++| `docs/robots.txt` / `docs/sitemap.xml` | Search-engine indexing |
++| `scripts/check_site.py` | Link/meta/security check run in CI |
++
+ ## 🚀 Deployment
+ 
+ GitHub Pages from branch `main`, folder `docs/` (`main:/docs`):
+diff --git a/docs/service-worker.js b/docs/service-worker.js
+index 94a0605..b4a3f37 100644
+--- a/docs/service-worker.js
++++ b/docs/service-worker.js
+@@ -11,7 +11,7 @@
+  * fails if assets change without updating it, so clients never keep stale copies.
+  */
+ 
+-const CACHE_NAME = "arabic-franco-17d22e5bd2";
++const CACHE_NAME = "arabic-franco-2eb8b84ea4";
+ 
+ const PRECACHE_URLS = [
+   "./",
+diff --git a/scripts/check_site.py b/scripts/check_site.py
+index d9f7c4c..3429e7f 100644
+--- a/scripts/check_site.py
++++ b/scripts/check_site.py
+@@ -23,7 +23,9 @@ for f in html_files:
+         if needle not in text and f.name != "franko.html":
+             errors.append(f"{f.name}: missing {needle}")
+ # SW cache name must embed current asset hash (bump automation)
+-assets = ["index.html", "about.html", "privacy.html", "manifest.webmanifest"]
++assets = ["index.html", "about.html", "privacy.html", "manifest.webmanifest",
++          "icon.svg", "icon-dark.svg", "icon-192.png", "icon-512.png",
++          "apple-touch-icon.png", "og-image.png"]
+ h = hashlib.sha256()
+ for name in assets:
+     h.update((DOCS / name).read_bytes())
