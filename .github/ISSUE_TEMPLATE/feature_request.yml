@@ -1,0 +1,10 @@
+name: Feature request / اقتراح ميزة
+description: Suggest an improvement / اقترح تحسين
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea / فكرتك
+    validations:
+      required: true

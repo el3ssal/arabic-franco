@@ -1,18 +1,31 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/x-icon" href="icon.ico" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="description" content="Convert Arabic ↔ Franco (Latin-script Arabic) instantly — offline PWA, no account, no tracking. حوّل بين العربي والفرانكو فورًا، من غير حساب ولا تتبع." />
+  <link rel="canonical" href="https://el3ssal.github.io/arabic-franco/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Arabic ↔ Franco — العربي ↔ الفرانكو" />
+  <meta property="og:description" content="Convert Arabic ↔ Franco instantly in your browser. Offline PWA, no account, no tracking." />
+  <meta property="og:url" content="https://el3ssal.github.io/arabic-franco/" />
+  <meta property="og:image" content="https://el3ssal.github.io/arabic-franco/og-image.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Arabic ↔ Franco — العربي ↔ الفرانكو" />
+  <meta name="twitter:description" content="Convert Arabic ↔ Franco instantly in your browser. Offline PWA, no account, no tracking." />
+  <meta name="twitter:image" content="https://el3ssal.github.io/arabic-franco/og-image.png" />
+  <meta name="theme-color" content="#f7f5ef" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <title>Arabic ↔ Franco</title>
   <script>
     try {
       (function () {
         var savedTheme = localStorage.getItem("franko_theme_v2");
-        var isLight = savedTheme === "light";
+        var isLight = savedTheme !== "dark";
         document.documentElement.setAttribute(
           "data-theme",
           isLight ? "light" : "dark"
@@ -21,7 +34,7 @@
         if (themeColorMeta) {
           themeColorMeta.setAttribute(
             "content",
-            isLight ? "#fafafa" : "#09090b"
+            isLight ? "#f7f5ef" : "#10131f"
           );
         }
       })();
@@ -29,31 +42,35 @@
   </script>
   <style>
     :root {
-      --bg: #09090b;
-      --bg-dots: #27272a;
-      --surface: #121215;
-      --surface-hover: #1c1c21;
-      --border: #27272a;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
+      --bg: #f7f5ef;
+      --bg-dots: #ddd6c6;
+      --surface: #fffdf8;
+      --surface-hover: #f1ecdf;
+      --border: #e0d9c8;
+      --text: #1e2433;
+      --muted: #59627a;
+      --accent: #3f4fb5;
+      --accent-hover: #33439c;
       --accent-text: #ffffff;
-      --shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+      --petroleum: #0e6e64;
+      --yellow: #eab308;
+      --shadow: 0 20px 40px rgba(30, 36, 51, 0.08);
     }
 
-    [data-theme="light"] {
-      --bg: #fafafa;
-      --bg-dots: #d4d4d8;
-      --surface: #ffffff;
-      --surface-hover: #f4f4f5;
-      --border: #e4e4e7;
-      --text: #18181b;
-      --muted: #71717a;
-      --accent: #eab308;
-      --accent-hover: #ca8a04;
-      --accent-text: #18181b;
-      --shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+    [data-theme="dark"] {
+      --bg: #10131f;
+      --bg-dots: #262b40;
+      --surface: #171b2b;
+      --surface-hover: #1f2438;
+      --border: #2b3150;
+      --text: #f2f0e9;
+      --muted: #a8aec4;
+      --accent: #7c8cff;
+      --accent-hover: #93a3ff;
+      --accent-text: #10131f;
+      --petroleum: #2dd4bf;
+      --yellow: #facc15;
+      --shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -97,7 +114,8 @@
     }
 
     h1 {
-      font-size: clamp(1.15rem, 2.8vw, 1.4rem);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.25rem, 3vw, 1.6rem);
       font-weight: 700;
       letter-spacing: -0.02em;
     }
@@ -269,9 +287,42 @@
         padding: 3px 7px;
       }
     }
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 12px;
+      top: -48px;
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      z-index: 10;
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus { top: 12px; }
+    :focus-visible {
+      outline: 3px solid var(--petroleum);
+      outline-offset: 2px;
+    }
+    footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--petroleum); font-weight: 600; }
+    .box-header label { cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+      button:active { transform: none; }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#inputText" id="skipLink">Skip to converter</a>
   <div class="container">
     <header>
       <h1 id="appTitle">Arabic ↔ Franco</h1>
@@ -292,7 +343,7 @@
     <div class="grid">
       <div class="box">
         <div class="box-header">
-          <span id="inputLabel">Text</span>
+          <label id="inputLabel" for="inputText">Text</label>
           <div class="actions">
             <button id="pasteBtn">Paste</button>
             <button id="clearBtn">Clear</button>
@@ -306,7 +357,7 @@
 
       <div class="box">
         <div class="box-header">
-          <span id="outputLabel">Result</span>
+          <label id="outputLabel" for="outputText">Result</label>
           <div class="actions">
             <button id="copyBtn" class="primary">Copy</button>
           </div>
@@ -332,6 +383,12 @@
       <div class="chip"><span>sh / 4</span> = ش</div>
       <div class="chip"><span>th / dh</span> = ث / ذ</div>
     </div>
+
+    <footer>
+      <a href="about.html" id="aboutLink">About</a>
+      <a href="privacy.html" id="privacyLink">Privacy</a>
+      <a href="https://github.com/el3ssal/arabic-franco" id="repoLink">GitHub</a>
+    </footer>
   </div>
 
   <script>
@@ -354,7 +411,7 @@
     const outputStats = document.getElementById("outputStats");
 
     let uiLang = localStorage.getItem("franko_lang_v2") || "en";
-    let theme = localStorage.getItem("franko_theme_v2") || "dark";
+    let theme = localStorage.getItem("franko_theme_v2") || "light";
     let isArToFranco = true;
     let clipboardDeniedOrPrompted = false;
 
@@ -366,10 +423,15 @@
         paste: "لصق",
         clear: "مسح",
         copy: "نسخ",
-        copied: "Copied",
+        copied: "اتنسخ",
         placeholderIn: "اكتب الكلام هنا...",
         placeholderOut: "الترجمة هتظهر هنا تلقائياً...",
         langSwitch: "EN",
+        about: "عن الأداة",
+        privacy: "الخصوصية",
+        skip: "تخطي للمحوّل",
+        langAria: "Switch to English",
+        themeAria: "تبديل المظهر",
         stats: (c, w) => `${c} حرف | ${w} كلمة`
       },
       en: {
@@ -383,6 +445,11 @@
         placeholderIn: "Type here...",
         placeholderOut: "Translation appears here automatically...",
         langSwitch: "ع",
+        about: "About",
+        privacy: "Privacy",
+        skip: "Skip to converter",
+        langAria: "التبديل للعربية",
+        themeAria: "Toggle theme",
         stats: (c, w) => `${c} chars | ${w} words`
       }
     };
@@ -394,7 +461,7 @@
       if (themeColorMeta) {
         themeColorMeta.setAttribute(
           "content",
-          theme === "dark" ? "#09090b" : "#fafafa"
+          theme === "dark" ? "#10131f" : "#f7f5ef"
         );
       }
       if (theme === "dark") {
@@ -433,6 +500,11 @@
       clearBtn.textContent = t.clear;
       copyBtn.textContent = t.copy;
       langBtn.textContent = t.langSwitch;
+      langBtn.setAttribute("aria-label", t.langAria);
+      themeBtn.setAttribute("aria-label", t.themeAria);
+      document.getElementById("aboutLink").textContent = t.about;
+      document.getElementById("privacyLink").textContent = t.privacy;
+      document.getElementById("skipLink").textContent = t.skip;
 
       inputText.placeholder = t.placeholderIn;
       outputText.placeholder = t.placeholderOut;
