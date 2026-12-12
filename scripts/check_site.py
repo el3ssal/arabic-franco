@@ -27,11 +27,15 @@ assets = ["index.html", "about.html", "privacy.html", "manifest.webmanifest"]
 h = hashlib.sha256()
 for name in assets:
     h.update((DOCS / name).read_bytes())
+sw_text = (DOCS / "service-worker.js").read_text(encoding="utf-8")
+h.update(re.sub(r'const CACHE_NAME = "[^"]+";', "", sw_text).encode())
 expected = "arabic-franco-" + h.hexdigest()[:10]
-sw = (DOCS / "service-worker.js").read_text(encoding="utf-8")
+sw = sw_text
 m = re.search(r'CACHE_NAME = "([^"]+)"', sw)
 if not m or m.group(1) != expected:
     errors.append(f"service-worker CACHE_NAME must be {expected} (assets changed; update it)")
+if re.search(r"cache\.put\(\s*[\"']", sw) or re.search(r"cache\.put\([^)]*,[^)]*,", sw, re.S):
+    errors.append("service-worker: cache.put must be cache.put(request, copy) only")
 for name in re.findall(r'"\./([^"]+)"', sw):
     if name and not (DOCS / name).exists():
         errors.append(f"service-worker precaches missing file {name}")
