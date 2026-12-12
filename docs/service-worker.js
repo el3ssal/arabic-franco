@@ -11,7 +11,7 @@
  * fails if assets change without updating it, so clients never keep stale copies.
  */
 
-const CACHE_NAME = "arabic-franco-ededdb2097";
+const CACHE_NAME = "arabic-franco-e052937771";
 
 const PRECACHE_URLS = [
   "./",

@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/icon.svg" alt="Arabic Franco icon" width="96" height="96"></p>
+
 # العربي ↔ الفرانكو (Arabic ↔ Franco)
 
 [![CI](https://github.com/el3ssal/arabic-franco/actions/workflows/ci.yml/badge.svg)](https://github.com/el3ssal/arabic-franco/actions/workflows/ci.yml)
