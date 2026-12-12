@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/x-icon" href="icon.ico" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/svg+xml" href="icon-dark.svg" media="(prefers-color-scheme: dark)" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="description" content="Convert Arabic ↔ Franco (Latin-script Arabic) instantly — offline PWA, no account, no tracking. حوّل بين العربي والفرانكو فورًا، من غير حساب ولا تتبع." />
   <link rel="canonical" href="https://el3ssal.github.io/arabic-franco/" />
@@ -152,6 +153,8 @@
       transform: scale(0.97);
     }
 
+    .brand-icon { vertical-align: middle; margin-inline-end: .5rem; }
+    [data-theme="dark"] .brand-icon { filter: brightness(0) invert(1); }
     .icon-btn {
       padding: 7px 10px;
       min-width: 38px;
@@ -325,6 +328,7 @@
   <a class="skip-link" href="#inputText" id="skipLink">Skip to converter</a>
   <div class="container">
     <header>
+      <img class="brand-icon" src="icon.svg" alt="" width="40" height="40" />
       <h1 id="appTitle">Arabic ↔ Franco</h1>
       <div class="header-controls">
         <button id="langBtn" class="icon-btn lang-btn" title="Switch Language / تغيير اللغة" aria-label="Switch Language">ع</button>
