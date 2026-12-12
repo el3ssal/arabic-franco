@@ -23,7 +23,9 @@ for f in html_files:
         if needle not in text and f.name != "franko.html":
             errors.append(f"{f.name}: missing {needle}")
 # SW cache name must embed current asset hash (bump automation)
-assets = ["index.html", "about.html", "privacy.html", "manifest.webmanifest"]
+assets = ["index.html", "about.html", "privacy.html", "manifest.webmanifest",
+          "icon.svg", "icon-dark.svg", "icon-192.png", "icon-512.png",
+          "apple-touch-icon.png", "og-image.png"]
 h = hashlib.sha256()
 for name in assets:
     h.update((DOCS / name).read_bytes())

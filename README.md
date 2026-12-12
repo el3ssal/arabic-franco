@@ -2,6 +2,8 @@
 
 # العربي ↔ الفرانكو (Arabic ↔ Franco)
 
+[English ↓](#arabic--franco-english) | العربية
+
 [![CI](https://github.com/el3ssal/arabic-franco/actions/workflows/ci.yml/badge.svg)](https://github.com/el3ssal/arabic-franco/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#الترخيص--license)
 
@@ -37,6 +39,7 @@ python3 -m http.server 8000 --directory docs
 | `docs/manifest.webmanifest` + الأيقونات | إعدادات PWA |
 | `docs/service-worker.js` | كاش التشغيل من غير إنترنت |
 | `docs/og-image.png` | صورة مشاركة 1280×640 |
+| `docs/robots.txt` / `docs/sitemap.xml` | فهرسة محركات البحث |
 | `scripts/check_site.py` | فحص روابط/meta/أمان بيشتغل في CI |
 
 ## 🚀 النشر
@@ -70,6 +73,19 @@ It runs entirely in your browser: no server, no database, no external requests.
 python3 -m http.server 8000 --directory docs
 # then open http://localhost:8000
 ```
+
+## 📁 Files
+
+| File | Description |
+|---|---|
+| `docs/index.html` | The converter (inline HTML/CSS/JS, zero dependencies) |
+| `docs/about.html` / `docs/privacy.html` | About and privacy (Arabic + English) |
+| `docs/franko.html` | Redirect for the old link to the home page |
+| `docs/manifest.webmanifest` + icons | PWA settings |
+| `docs/service-worker.js` | Offline cache |
+| `docs/og-image.png` | 1280×640 share image |
+| `docs/robots.txt` / `docs/sitemap.xml` | Search-engine indexing |
+| `scripts/check_site.py` | Link/meta/security check run in CI |
 
 ## 🚀 Deployment
 
