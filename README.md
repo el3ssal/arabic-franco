@@ -1,12 +1,12 @@
 # العربي ↔ الفرانكو (Arabic ↔ Franco)
 
-أداة ويب صغيرة لتحويل النص بين **العربية** و**الفرانكو** (كتابة الكلام العربي بحروف لاتينية وأرقام زي `3` و`7` و`6`).
+[![CI](https://github.com/el3ssal/arabic-franco/actions/workflows/ci.yml/badge.svg)](https://github.com/el3ssal/arabic-franco/actions/workflows/ci.yml)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#الترخيص--license)
 
+أداة ويب صغيرة لتحويل النص بين **العربية** و**الفرانكو** (كتابة الكلام العربي بحروف لاتينية وأرقام زي `3` و`7` و`6`).
 الموقع شغال بالكامل جوه المتصفح: مفيش سيرفر، مفيش قاعدة بيانات، ومفيش أي طلبات خارجية.
 
-## 🌐 جرّبه دلوقتي
-
-**[https://el3ssal.github.io/arabic-franco/](https://el3ssal.github.io/arabic-franco/)**
+**[🌐 جرّبه دلوقتي: el3ssal.github.io/arabic-franco](https://el3ssal.github.io/arabic-franco/)**
 
 ## ✨ المميزات
 
@@ -14,19 +14,14 @@
 - **قاموس جاهز** لأشهر الكلمات والجمل المصرية (`عايز` → `3ayez`، `ازيك` → `ezayak`، `ماشي` → `mashy` إلخ).
 - **قواعد نطق** للحروف اللي مالهاش مقابل مباشر: `ع = 3`، `ح = 7`، `ط = 6`، `ص = 9`، `ش = sh / 4`، `غ = 3'`، `خ = 5`، `ق = 8`.
 - أزرار **لصق / مسح / نسخ النتيجة** مع عدّاد للأحرف والكلمات.
-- **وضع فاتح وداكن** + تبديل بين الواجهة العربية والإنجليزية، والتفضيلات محفوظة في `localStorage`.
-- تصميم **متجاوب** يشتغل على الموبايل والكمبيوتر.
-
-## 🛠️ التقنيات
-
-ملف واحد `index.html` فيه الـ HTML والـ CSS والـ JavaScript مدمجين. مفيش dependencies ولا build step.
+- **وضع فاتح (افتراضي) وداكن** + تبديل بين الواجهة العربية والإنجليزية، والتفضيلات محفوظة في `localStorage`.
+- **PWA** بتتركب وتشتغل من غير إنترنت بعد أول تحميل، وتصميم متجاوب للموبايل والكمبيوتر.
+- صفحتا [عن الأداة](https://el3ssal.github.io/arabic-franco/about.html) و[الخصوصية](https://el3ssal.github.io/arabic-franco/privacy.html) بالعربي والإنجليزي.
 
 ## ▶️ التشغيل محلياً
 
-افتح `index.html` في المتصفح مباشرة، أو شغّل سيرفر بسيط:
-
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000 --directory docs
 # بعدين افتح http://localhost:8000
 ```
 
@@ -34,16 +29,52 @@ python -m http.server 8000
 
 | الملف | الوصف |
 |-------|-------|
-| `index.html` | التطبيق بالكامل (نقطة دخول GitHub Pages) |
-| `franko.html` | النسخة الأصلية — مرجع للرجوع (rollback) |
-| `.nojekyll` | بيمنع GitHub من تشغيل Jekyll على الملفات |
+| `docs/index.html` | المحوّل (HTML/CSS/JS مدمجين، صفر dependencies) |
+| `docs/about.html` / `docs/privacy.html` | عن الأداة والخصوصية (عربي + إنجليزي) |
+| `docs/franko.html` | تحويل للرابط القديم على الصفحة الرئيسية |
+| `docs/manifest.webmanifest` + الأيقونات | إعدادات PWA |
+| `docs/service-worker.js` | كاش التشغيل من غير إنترنت |
+| `docs/og-image.png` | صورة مشاركة 1280×640 |
+| `scripts/check_site.py` | فحص روابط/meta/أمان بيشتغل في CI |
 
 ## 🚀 النشر
 
-- الريبو: `el3ssal/arabic-franco` (Public — مطلوب لـ GitHub Pages المجاني).
-- النشر حصل عبر `gh CLI` من الطرفية.
-- GitHub Pages مفعّل من الفرع `main` على المسار `/`.
+GitHub Pages من الفرع `main` على مجلد `docs/` (`main:/docs`)، والرابط ثابت:
+<https://el3ssal.github.io/arabic-franco/>
 
-## 📄 الترخيص
+---
 
-لم يتم تحديد ترخيص بعد.
+# Arabic ↔ Franco (English)
+
+A small web tool that converts text between **Arabic script** and **Franco**
+(Latin-script Arabic, typed with letters and numbers like `3`, `7`, `6`).
+It runs entirely in your browser: no server, no database, no external requests.
+
+**[🌐 Try it: el3ssal.github.io/arabic-franco](https://el3ssal.github.io/arabic-franco/)**
+
+## ✨ Features
+
+- **Instant conversion as you type** with automatic language detection, both directions.
+- **Built-in dictionary** of common Egyptian words (`عايز` → `3ayez`, `ازيك` → `ezayak`).
+- **Pronunciation rules** for letters with no direct equivalent: `ع = 3`, `ح = 7`, `ط = 6`, `ص = 9`, `ش = sh / 4`, `غ = 3'`, `خ = 5`, `ق = 8`.
+- **Paste / clear / copy** buttons with character and word counters.
+- **Light theme by default, dark toggle**, Arabic/English interface, preferences in `localStorage`.
+- **Installable PWA**, works offline after first load, responsive on mobile and desktop.
+- Bilingual [About](https://el3ssal.github.io/arabic-franco/about.html) and [Privacy](https://el3ssal.github.io/arabic-franco/privacy.html) pages.
+
+## ▶️ Run locally
+
+```bash
+python3 -m http.server 8000 --directory docs
+# then open http://localhost:8000
+```
+
+## 🚀 Deployment
+
+GitHub Pages from branch `main`, folder `docs/` (`main:/docs`):
+<https://el3ssal.github.io/arabic-franco/>
+
+## الترخيص / License
+
+Dual-licensed under **MIT OR Apache-2.0** — see [LICENSE-MIT](LICENSE-MIT)
+and [LICENSE-APACHE](LICENSE-APACHE). / مرخّص ترخيصًا مزدوجًا **MIT OR Apache-2.0**.

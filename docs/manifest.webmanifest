@@ -5,9 +5,12 @@
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
-  "display_override": ["fullscreen", "standalone"],
-  "background_color": "#09090b",
-  "theme_color": "#09090b",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "background_color": "#f7f5ef",
+  "theme_color": "#f7f5ef",
   "icons": [
     {
       "src": "icon-192.png",
@@ -21,5 +24,7 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "lang": "en",
+  "dir": "ltr"
 }

@@ -1,0 +1,18 @@
+name: Bug report / بلاغ عن خطأ
+description: Something is broken / في حاجة مش شغالة
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / إيه اللي حصل؟
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? / كنت متوقع إيه؟
+  - type: input
+    id: browser
+    attributes:
+      label: Browser + device / المتصفح والجهاز

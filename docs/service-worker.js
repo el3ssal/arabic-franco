@@ -7,15 +7,17 @@
  *    refresh it in the background (stale-while-revalidate).
  *  - Other same-origin GETs: cache-first, then network (and cache the result).
  *
- * IMPORTANT: bump CACHE_NAME whenever you deploy changes, so clients pick
- * up the new assets instead of serving the old cached copy forever.
+ * CACHE_NAME embeds a hash of the app-shell assets; CI (scripts/check_site.py)
+ * fails if assets change without updating it, so clients never keep stale copies.
  */
 
-const CACHE_NAME = "arabic-franco-v3";
+const CACHE_NAME = "arabic-franco-ededdb2097";
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./about.html",
+  "./privacy.html",
   "./manifest.webmanifest",
   "./icon.ico",
   "./icon-192.png",
@@ -70,7 +72,9 @@ self.addEventListener("fetch", (event) => {
               const copy = response.clone();
               caches
                 .open(CACHE_NAME)
-                .then((cache) => cache.put("./index.html", copy));
+                .then((cache) => cache.put("./index.html",
+  "./about.html",
+  "./privacy.html", copy));
             }
             return response;
           })
