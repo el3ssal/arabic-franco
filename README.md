@@ -12,6 +12,8 @@
 
 **[🌐 جرّبه دلوقتي: el3ssal.github.io/arabic-franco](https://el3ssal.github.io/arabic-franco/)**
 
+![Screenshot of the live Arabic ↔ Franco converter — لقطة من محوّل العربي ↔ الفرانكو الحي](assets/screenshot.png)
+
 ## ✨ المميزات
 
 - **تحويل فوري أثناء الكتابة** مع اكتشاف تلقائي للغة: عربي ← فرانكو أو فرانكو ← عربي.
