@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+- Formatter adopted for JS/CSS: pinned Prettier 3.10.2 config
+  (`.prettierrc.json` + `.prettierignore`, code-only scope) checked
+  in CI; existing JS/CSS reformatted mechanically, no behavior change.
+- Behavioral converter tests added (`tests/converter.test.mjs`),
+  run in CI.
+
 ### Added
 - About and Privacy pages (bilingual), linked from the converter footer.
 - Open Graph / Twitter / canonical meta and a 1280×640 share image.

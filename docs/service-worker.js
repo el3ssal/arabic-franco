@@ -11,7 +11,7 @@
  * fails if assets change without updating it, so clients never keep stale copies.
  */
 
-const CACHE_NAME = "arabic-franco-2eb8b84ea4";
+const CACHE_NAME = "arabic-franco-6473848e28";
 
 const PRECACHE_URLS = [
   "./",
@@ -22,7 +22,7 @@ const PRECACHE_URLS = [
   "./icon.ico",
   "./icon-192.png",
   "./icon-512.png",
-  "./apple-touch-icon.png"
+  "./apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (event) => {
@@ -30,7 +30,7 @@ self.addEventListener("install", (event) => {
     caches
       .open(CACHE_NAME)
       .then((cache) => cache.addAll(PRECACHE_URLS))
-      .then(() => self.skipWaiting())
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -39,13 +39,9 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => key !== CACHE_NAME)
-            .map((key) => caches.delete(key))
-        )
+        Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))),
       )
-      .then(() => self.clients.claim())
+      .then(() => self.clients.claim()),
   );
 });
 
@@ -70,15 +66,13 @@ self.addEventListener("fetch", (event) => {
           .then((response) => {
             if (response && response.status === 200) {
               const copy = response.clone();
-              caches
-                .open(CACHE_NAME)
-                .then((cache) => cache.put(request, copy));
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
             }
             return response;
           })
           .catch(() => cached || caches.match("./index.html"));
         return cached || network;
-      })
+      }),
     );
     return;
   }
@@ -96,6 +90,6 @@ self.addEventListener("fetch", (event) => {
         }
         return response;
       });
-    })
+    }),
   );
 });
